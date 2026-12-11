@@ -289,4 +289,55 @@ public class OrderTest {
 
         assertEquals(OrderStatus.PENDING, order.getStatus());
     }
+    @Test
+    void rejectsDriverAssignmentToCancelledOrder() {
+        Order order = createOrderForStatusTests();
+        Driver driver = new Driver(1, "Ahmad", true, 2.0, 4.5);
+
+        order.cancel();
+
+        assertThrows(IllegalStateException.class,
+                () -> order.assignDriver(driver));
+
+        assertNull(order.getAssignedDriver());
+        assertTrue(driver.isAvailable());
+        assertEquals(OrderStatus.CANCELLED, order.getStatus());
+    }
+
+    @Test
+    void rejectsDriverAssignmentToOutForDeliveryOrder() {
+        Order order = createOrderForStatusTests();
+        Driver driver = new Driver(1, "Ahmad", true, 2.0, 4.5);
+
+        order.changeStatus(OrderStatus.CONFIRMED);
+        order.changeStatus(OrderStatus.PREPARING);
+        order.changeStatus(OrderStatus.READY);
+        order.changeStatus(OrderStatus.OUT_FOR_DELIVERY);
+
+        assertThrows(IllegalStateException.class,
+                () -> order.assignDriver(driver));
+
+        assertNull(order.getAssignedDriver());
+        assertTrue(driver.isAvailable());
+        assertEquals(OrderStatus.OUT_FOR_DELIVERY, order.getStatus());
+    }
+
+    @Test
+    void rejectsDriverAssignmentToDeliveredOrder() {
+        Order order = createOrderForStatusTests();
+        Driver driver = new Driver(1, "Ahmad", true, 2.0, 4.5);
+
+        order.changeStatus(OrderStatus.CONFIRMED);
+        order.changeStatus(OrderStatus.PREPARING);
+        order.changeStatus(OrderStatus.READY);
+        order.changeStatus(OrderStatus.OUT_FOR_DELIVERY);
+        order.changeStatus(OrderStatus.DELIVERED);
+
+        assertThrows(IllegalStateException.class,
+                () -> order.assignDriver(driver));
+
+        assertNull(order.getAssignedDriver());
+        assertTrue(driver.isAvailable());
+        assertEquals(OrderStatus.DELIVERED, order.getStatus());
+    }
 }

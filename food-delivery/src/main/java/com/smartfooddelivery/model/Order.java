@@ -80,8 +80,18 @@ public class Order extends OrderSubject {
     }
 
     public void assignDriver(Driver driver) {
+
         if (driver == null) {
             throw new IllegalArgumentException("Driver is required");
+        }
+
+        if (status == OrderStatus.CANCELLED
+                || status == OrderStatus.DELIVERED
+                || status == OrderStatus.OUT_FOR_DELIVERY) {
+
+            throw new IllegalStateException(
+                    "Cannot assign driver in the current order status"
+            );
         }
 
         if (assignedDriver != null) {
@@ -91,7 +101,9 @@ public class Order extends OrderSubject {
         }
 
         if (!driver.isAvailable()) {
-            throw new IllegalStateException("Driver is not available");
+            throw new IllegalStateException(
+                    "Driver is not available"
+            );
         }
 
         this.assignedDriver = driver;

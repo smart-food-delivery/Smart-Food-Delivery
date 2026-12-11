@@ -9,14 +9,11 @@ import com.smartfooddelivery.model.User;
 import com.smartfooddelivery.repository.DriverRepository;
 import com.smartfooddelivery.repository.OrderRepository;
 import com.smartfooddelivery.repository.RestaurantRepository;
-import com.smartfooddelivery.service.DeliveryPolicy;
-import com.smartfooddelivery.service.DriverService;
-import com.smartfooddelivery.service.OrderService;
+import com.smartfooddelivery.service.*;
 
 import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
-import com.smartfooddelivery.service.DeliveryCostService;
 
 public class OrderNotificationDemo {
 
@@ -109,6 +106,9 @@ public class OrderNotificationDemo {
         order.changeStatus(OrderStatus.PREPARING);
         order.changeStatus(OrderStatus.READY);
         order.changeStatus(OrderStatus.OUT_FOR_DELIVERY);
+        OrderPaymentService payments =
+                new OrderPaymentService(orderRepository, new CashPaymentService());
+        payments.payOrder(order.getId(), order.getTotal());
         order.changeStatus(OrderStatus.DELIVERED);
 
         System.out.println("Final order status: " + order.getStatus());
