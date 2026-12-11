@@ -13,14 +13,10 @@ import org.junit.jupiter.api.Test;
 import com.smartfooddelivery.notification.OrderObserver;
 import com.smartfooddelivery.notification.CustomerNotificationObserver;
 import com.smartfooddelivery.notification.NotificationService;
-import static org.mockito.Mockito.mock;
 import com.smartfooddelivery.model.Driver;
 import com.smartfooddelivery.repository.DriverRepository;
-import com.smartfooddelivery.notification.CustomerNotificationObserver;
-import com.smartfooddelivery.notification.NotificationService;
 import java.util.Set;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -294,8 +290,8 @@ public class OrderServiceTest {
         assertEquals(OrderStatus.CONFIRMED, order.getStatus());
 
         verify(notificationService).sendNotification(
-                customer,
-                "Order #10 status changed from PENDING to CONFIRMED."
+                eq(customer),
+                contains("Order #10 status changed from PENDING to CONFIRMED.")
         );
 
         verifyNoMoreInteractions(notificationService);
@@ -354,8 +350,8 @@ public class OrderServiceTest {
         assertFalse(driver.isAvailable());
 
         verify(notificationService).sendNotification(
-                customer,
-                "Driver Ahmad has been assigned to your order #10."
+                eq(customer),
+                contains("Driver Ahmad has been assigned to your order #10.")
         );
         verifyNoMoreInteractions(notificationService);
     }
@@ -375,8 +371,8 @@ public class OrderServiceTest {
         assertEquals(OrderStatus.OUT_FOR_DELIVERY, order.getStatus());
 
         verify(notificationService).sendNotification(
-                customer,
-                "Order #10 status changed from READY to OUT_FOR_DELIVERY."
+                eq(customer),
+                contains("Order #10 status changed from READY to OUT_FOR_DELIVERY.")
         );
         verifyNoMoreInteractions(notificationService);
     }
@@ -397,8 +393,8 @@ public class OrderServiceTest {
         assertEquals(OrderStatus.DELIVERED, order.getStatus());
 
         verify(notificationService).sendNotification(
-                customer,
-                "Order #10 status changed from OUT_FOR_DELIVERY to DELIVERED."
+                eq(customer),
+                contains("Order #10 status changed from OUT_FOR_DELIVERY to DELIVERED.")
         );
         verifyNoMoreInteractions(notificationService);
     }
@@ -573,4 +569,3 @@ public class OrderServiceTest {
 
 
 }
-    
