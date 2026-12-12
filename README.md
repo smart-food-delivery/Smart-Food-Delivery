@@ -19,7 +19,7 @@ OrderService orders = new OrderService(
 Orders placed through that service notify the customer on subsequent status changes and driver assignments.
 
 The project currently provides service classes and two manual console entry points:
-- `EmailSmokeTest`: sends one real test email.
+- `EmailSmokeDemo`: sends one real test email.
 - `OrderNotificationDemo`: demonstrates order confirmation, driver assignment, and delivery status notifications.
 
 A complete customer-facing application is not implemented yet.
@@ -33,7 +33,7 @@ To explicitly send one real test email to your own address:
 
 ```powershell
 mvn compile dependency:copy-dependencies
-java -cp "target/classes;target/dependency/*" com.smartfooddelivery.notification.EmailSmokeTest your-address@example.com
+java -cp "target/classes;target/dependency/*" com.smartfooddelivery.notification.EmailSmokeDemo your-address@example.com
 ```
 
 Successful execution means the SMTP server accepted the message; check the inbox/spam folder for delivery. Sending is synchronous with 10-second socket timeouts. Failures throw an exception; an order's in-memory state may already have changed before notification fails. Do not blindly repeat an order action to retry an email. There is no automatic retry or delivery queue.

@@ -4,8 +4,8 @@ import com.smartfooddelivery.model.User;
 import java.util.Scanner;
 
 /** Explicitly invoked manual test: sends one real email to the supplied address. */
-public final class EmailSmokeTest {
-    private EmailSmokeTest() { }
+public final class EmailSmokeDemo {
+    private EmailSmokeDemo() { }
 
     public static void main(String[] args) {
         if (args.length > 1) {
