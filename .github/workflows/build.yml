@@ -29,5 +29,5 @@ jobs:
       - name: Build and analyze
         working-directory: food-delivery
         env:
-          SONAR_TOKEN: ${{ f51866c57efc1439b4e9b434fff5b05ee2352450 }}
+          SONAR_TOKEN: ${{88d6859a67cfb3a2cdb28f628b7561ae40a47bd2}}
         run: mvn -B clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
