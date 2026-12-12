@@ -1,6 +1,6 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="Send test email" type="Application" factoryName="Application">
-    <option name="MAIN_CLASS_NAME" value="com.smartfooddelivery.notification.EmailSmokeTest" />
+    <option name="MAIN_CLASS_NAME" value="com.smartfooddelivery.notification.EmailSmokeDemo" />
     <module name="food-delivery" />
     <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/food-delivery" />
     <method v="2">
